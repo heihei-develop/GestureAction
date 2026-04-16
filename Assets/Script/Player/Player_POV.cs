@@ -17,7 +17,7 @@ namespace Hei.PC
 
         void SwitchSensitivity()
         {
-            m_sensitivity = Mouse.current.leftButton.isPressed ? m_gestureSensitivity : m_normalSensitivity;
+            m_sensitivity = InputManager.instance.LeftHandIsPressed || InputManager.instance.RightHandIsPressed ? m_gestureSensitivity : m_normalSensitivity;
         }
 
         private void UpdatePOV()

@@ -7,6 +7,8 @@ namespace Hei.PC
     {
         [SerializeField] private CharacterController m_characterController;
         [SerializeField] private Transform m_neck;
+        [SerializeField] private Transform m_leftHand;
+        [SerializeField] private Transform m_rightHand;
 
         private void Start()
         {

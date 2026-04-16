@@ -27,49 +27,49 @@ namespace Hei.Input
     /// <code>
     /// using namespace UnityEngine;
     /// using UnityEngine.InputSystem;
-    ///
+    /// 
     /// // Example of using an InputActionMap named "Player" from a UnityEngine.MonoBehaviour implementing callback interface.
     /// public class Example : MonoBehaviour, MyActions.IPlayerActions
     /// {
     ///     private MyActions_Actions m_Actions;                  // Source code representation of asset.
     ///     private MyActions_Actions.PlayerActions m_Player;     // Source code representation of action map.
-    ///
+    /// 
     ///     void Awake()
     ///     {
     ///         m_Actions = new MyActions_Actions();              // Create asset object.
     ///         m_Player = m_Actions.Player;                      // Extract action map object.
     ///         m_Player.AddCallbacks(this);                      // Register callback interface IPlayerActions.
     ///     }
-    ///
+    /// 
     ///     void OnDestroy()
     ///     {
     ///         m_Actions.Dispose();                              // Destroy asset object.
     ///     }
-    ///
+    /// 
     ///     void OnEnable()
     ///     {
     ///         m_Player.Enable();                                // Enable all actions within map.
     ///     }
-    ///
+    /// 
     ///     void OnDisable()
     ///     {
     ///         m_Player.Disable();                               // Disable all actions within map.
     ///     }
-    ///
+    /// 
     ///     #region Interface implementation of MyActions.IPlayerActions
-    ///
+    /// 
     ///     // Invoked when "Move" action is either started, performed or canceled.
     ///     public void OnMove(InputAction.CallbackContext context)
     ///     {
     ///         Debug.Log($"OnMove: {context.ReadValue&lt;Vector2&gt;()}");
     ///     }
-    ///
+    /// 
     ///     // Invoked when "Attack" action is either started, performed or canceled.
     ///     public void OnAttack(InputAction.CallbackContext context)
     ///     {
     ///         Debug.Log($"OnAttack: {context.ReadValue&lt;float&gt;()}");
     ///     }
-    ///
+    /// 
     ///     #endregion
     /// }
     /// </code>
@@ -111,6 +111,24 @@ namespace Hei.Input
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""RightHand"",
+                    ""type"": ""Button"",
+                    ""id"": ""75f23140-8c9b-4b81-899d-b2f2d86d1e41"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""LeftHand"",
+                    ""type"": ""Button"",
+                    ""id"": ""f9083171-ce98-49c3-99e2-e5612e19f5b3"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -278,6 +296,28 @@ namespace Hei.Input
                     ""action"": ""Look"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""d6017ea1-6ad2-4855-b1c3-c86644306dd0"",
+                    ""path"": ""<Mouse>/rightButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""RightHand"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""861442d5-f402-4f17-a457-eab97972fc9a"",
+                    ""path"": ""<Mouse>/leftButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""LeftHand"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -288,6 +328,8 @@ namespace Hei.Input
             m_Player = asset.FindActionMap("Player", throwIfNotFound: true);
             m_Player_Move = m_Player.FindAction("Move", throwIfNotFound: true);
             m_Player_Look = m_Player.FindAction("Look", throwIfNotFound: true);
+            m_Player_RightHand = m_Player.FindAction("RightHand", throwIfNotFound: true);
+            m_Player_LeftHand = m_Player.FindAction("LeftHand", throwIfNotFound: true);
         }
 
         ~@InputObject()
@@ -370,6 +412,8 @@ namespace Hei.Input
         private List<IPlayerActions> m_PlayerActionsCallbackInterfaces = new List<IPlayerActions>();
         private readonly InputAction m_Player_Move;
         private readonly InputAction m_Player_Look;
+        private readonly InputAction m_Player_RightHand;
+        private readonly InputAction m_Player_LeftHand;
         /// <summary>
         /// Provides access to input actions defined in input action map "Player".
         /// </summary>
@@ -389,6 +433,14 @@ namespace Hei.Input
             /// Provides access to the underlying input action "Player/Look".
             /// </summary>
             public InputAction @Look => m_Wrapper.m_Player_Look;
+            /// <summary>
+            /// Provides access to the underlying input action "Player/RightHand".
+            /// </summary>
+            public InputAction @RightHand => m_Wrapper.m_Player_RightHand;
+            /// <summary>
+            /// Provides access to the underlying input action "Player/LeftHand".
+            /// </summary>
+            public InputAction @LeftHand => m_Wrapper.m_Player_LeftHand;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
@@ -421,6 +473,12 @@ namespace Hei.Input
                 @Look.started += instance.OnLook;
                 @Look.performed += instance.OnLook;
                 @Look.canceled += instance.OnLook;
+                @RightHand.started += instance.OnRightHand;
+                @RightHand.performed += instance.OnRightHand;
+                @RightHand.canceled += instance.OnRightHand;
+                @LeftHand.started += instance.OnLeftHand;
+                @LeftHand.performed += instance.OnLeftHand;
+                @LeftHand.canceled += instance.OnLeftHand;
             }
 
             /// <summary>
@@ -438,6 +496,12 @@ namespace Hei.Input
                 @Look.started -= instance.OnLook;
                 @Look.performed -= instance.OnLook;
                 @Look.canceled -= instance.OnLook;
+                @RightHand.started -= instance.OnRightHand;
+                @RightHand.performed -= instance.OnRightHand;
+                @RightHand.canceled -= instance.OnRightHand;
+                @LeftHand.started -= instance.OnLeftHand;
+                @LeftHand.performed -= instance.OnLeftHand;
+                @LeftHand.canceled -= instance.OnLeftHand;
             }
 
             /// <summary>
@@ -492,6 +556,20 @@ namespace Hei.Input
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnLook(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "RightHand" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnRightHand(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "LeftHand" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnLeftHand(InputAction.CallbackContext context);
         }
     }
 }

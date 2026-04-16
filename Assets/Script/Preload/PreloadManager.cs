@@ -20,7 +20,7 @@ namespace Hei.Common
                 }
             );
 
-            new InputManager();
+            //new InputManager();
         }
 
         private void LoadCommonAsset(Action onCompleteLoadAppCommonAssets)

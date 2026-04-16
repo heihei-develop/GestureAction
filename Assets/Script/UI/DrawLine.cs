@@ -23,7 +23,7 @@ namespace Hei.UI
                 return;
             }
 
-            m_UILineRenderer.Points = player.gesturePoints.ToArray();
+            m_UILineRenderer.Points = player.RightPoints.ToArray();
         }
 
         private void Reset()
